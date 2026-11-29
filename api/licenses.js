@@ -15,6 +15,12 @@ module.exports = async function handler(req,res){
  const reply=(status,obj)=>res.status(status).json(obj);
  if(req.method!=='POST'){res.setHeader('Allow','POST');return reply(405,{ok:false,error:'Metodo non consentito.'});}
  try{
+  console.log('CONFIG CHECK', {
+   supabaseUrl: Boolean(process.env.SUPABASE_URL),
+   supabaseKey: Boolean(process.env.SUPABASE_SERVICE_ROLE_KEY),
+   adminPassword: (process.env.ADMIN_PASSWORD || '').length >= 16,
+   sessionSecret: (process.env.ADMIN_SESSION_SECRET || '').length >= 32
+  });
   if(!process.env.SUPABASE_URL||!process.env.SUPABASE_SERVICE_ROLE_KEY||!process.env.ADMIN_PASSWORD||process.env.ADMIN_PASSWORD.length<16||!process.env.ADMIN_SESSION_SECRET||process.env.ADMIN_SESSION_SECRET.length<32)return reply(503,{ok:false,error:'Servizio licenze non configurato.'});
   let body=req.body;if(typeof body==='string'){if(body.length>8192)return reply(413,{ok:false,error:'Richiesta troppo grande.'});try{body=JSON.parse(body);}catch{return reply(400,{ok:false,error:'JSON non valido.'});}}
   if(!body||typeof body!=='object'||Array.isArray(body)||JSON.stringify(body).length>8192)return reply(400,{ok:false,error:'Richiesta non valida.'});
