@@ -1,168 +1,124 @@
 <!doctype html>
-<html lang="it">
+<html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Spectre Menu · Cheat Black Edition</title>
-<meta name="description" content="Spectre Menu: launcher e menu in gioco in un'unica interfaccia nera. Premi F1 e il menu dei cheat si apre.">
-<meta name="theme-color" content="#000000">
-<meta property="og:title" content="Spectre Menu · Cheat Black Edition">
-<meta property="og:image" content="app.png">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='black'/%3E%3Ctext x='16' y='23' font-size='20' font-weight='700' text-anchor='middle' fill='white' font-family='Arial'%3ES%3C/text%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Spectre Menu</title>
+<meta name="description" content="Spectre Menu: one-click injection, regular updates and maximum stability.">
+<meta property="og:title" content="Spectre Menu">
+<meta property="og:image" content="assets/spectrebanner.png">
+<meta name="theme-color" content="#050505">
+<link rel="icon" href="assets/logo.png">
 <link rel="stylesheet" href="style.css">
-<script>document.documentElement.className='js'</script>
-<script src="script.js" defer></script>
 </head>
-<body>
-<div class="progress" aria-hidden="true"></div>
-
+<body id="top">
+<div class="spot" aria-hidden="true"></div>
 <header class="nav">
-  <a class="brand" href="#top"><img src="logo.png" alt=""><span>Spectre Menu</span></a>
-  <nav aria-label="Principale">
-    <a href="#anteprima">Anteprima</a>
-    <a href="#funzioni">Funzioni</a>
-    <a href="#prezzi">Prezzi</a>
+  <a class="brand" href="#top"><img src="assets/logo.png" alt="" onerror="this.remove()"><span>SPECTRE</span></a>
+  <nav>
+    <a href="#how" data-i18n="nav_how">How it works</a>
+    <a href="#pricing" data-i18n="nav_price">Pricing</a>
+    <a href="#media" data-i18n="nav_media">Media</a>
+    <a href="#rules" data-i18n="nav_rules">Rules</a>
   </nav>
-  <a class="btn btn-sm" href="#prezzi">Ottieni Spectre</a>
+  <div class="nav-r">
+    <button id="lang" type="button" aria-label="Language">IT</button>
+    <a class="btn sm" data-discord data-i18n="ticket">Open a ticket</a>
+  </div>
 </header>
 
-<main id="top">
+<main>
   <section class="hero">
-    <div class="hero-content">
-    <div class="logo-wrap"><img class="hero-logo" src="logo.png" alt="Logo Spectre"></div>
-    <h1 class="title" aria-label="Spectre">
-      <span style="--i:0">S</span><span style="--i:1">p</span><span style="--i:2">e</span><span style="--i:3">c</span><span style="--i:4">t</span><span style="--i:5">r</span><span style="--i:6">e</span>
-    </h1>
-    <p class="edition">Cheat Black Edition</p>
-    <p class="lead">Launcher e menu in gioco in un'unica interfaccia nera. Apri la libreria, controlla la licenza e injecta, poi premi F1 per aprire il menu.</p>
+    <p class="kick">Spectre Menu · Black Edition</p>
+    <h1 class="wm" data-text="SPECTRE">SPECTRE</h1>
+    <p class="sub" data-i18n="sub">One-click injection, regular updates and maximum stability.</p>
     <div class="cta">
-      <a class="btn" href="#prezzi">Ottieni Spectre</a>
-      <a class="btn ghost" href="#anteprima">Guarda l'app</a>
+      <a class="btn" href="#pricing" data-i18n="get">Get a key</a>
+      <a class="btn alt" data-discord data-i18n="join">Join the Discord</a>
     </div>
-    </div>
-    <div class="hero-media" aria-hidden="true"><img src="foto.png" alt="" fetchpriority="high"></div>
+    <p class="chip" data-i18n="trial">1-day trial: free</p>
   </section>
 
-  <section class="sec" id="anteprima">
-    <h2>Tutto in una sola finestra.</h2>
-    <p class="sub">Panoramica, libreria, licenza, preferenze e supporto: la sidebar ti porta dove vuoi in un clic.</p>
-    <div class="stage">
-      <div class="shot"><img src="app.png" alt="Schermata Panoramica di Spectre Menu" width="1102" height="742"></div>
-    </div>
-  </section>
+  <div class="marq" aria-hidden="true"><div>
+    <span>ONE-CLICK INJECTION</span><span>REGULAR UPDATES</span><span>MAXIMUM STABILITY</span>
+  </div></div>
 
-  <div class="marquee" aria-hidden="true">
-    <div class="track">
-      <span>Spectre</span><span>✦</span><span>Cheat Menu</span><span>✦</span><span>Black Edition</span><span>✦</span><span>Libreria</span><span>✦</span><span>Licenza</span><span>✦</span><span>F1</span><span>✦</span>
-      <span>Spectre</span><span>✦</span><span>Cheat Menu</span><span>✦</span><span>Black Edition</span><span>✦</span><span>Libreria</span><span>✦</span><span>Licenza</span><span>✦</span><span>F1</span><span>✦</span>
-    </div>
-  </div>
-
-  <section class="sec" id="ingioco">
-    <h2>Il menu, direttamente in gioco.</h2>
-    <p class="sub">Premi F1 e il menu si apre sopra la partita.</p>
-    <figure class="game">
-      <img src="foto.png" alt="Spectre Menu aperto in gioco" loading="lazy">
-      <figcaption><kbd>F1</kbd> apri o chiudi</figcaption>
-    </figure>
-  </section>
-
-  <section class="sec" id="funzioni">
-    <h2>Pochi passaggi, nessun rumore.</h2>
-    <div class="bento">
-      <article class="card w4 row">
-        <div>
-          <h3>Premi F1 per aprire o chiudere il menu dei cheat in gioco</h3>
-          <p>Premi il tasto F1 per aprire o chiudere il menu in game</p>
-        </div>
-        <div class="key" aria-hidden="true">F1</div>
-      </article>
-
-      <article class="card w2">
-        <svg class="lib" viewBox="0 0 64 48" width="64" height="48" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="6" width="10" height="36" rx="2"/><rect x="18" y="6" width="10" height="36" rx="2"/><rect x="32" y="6" width="10" height="36" rx="2"/><path d="M46 12l9-3 8 30-9 3z"/></svg>
-        <h3>Libreria</h3>
-        <p>Accedi direttamente dalla libreria del launcher.</p>
-      </article>
-
-      <article class="card w2">
-        <div class="bar" aria-hidden="true"><i></i></div>
-        <h3>Licenza sotto controllo</h3>
-        <p>Piano attivo e scadenza nella Panoramica, gestione dalla pagina Licenza.</p>
-      </article>
-
-      <article class="card w4 row">
-        <div>
-          <h3>Black Edition</h3>
-          <p>Interfaccia scura, pulita, senza elementi superflui. La pagina Supporto resta sempre nella sidebar.</p>
-        </div>
-        <div class="ghost-num" aria-label="Versione 1">1.4</div>
-      </article>
+  <section class="sec">
+    <div class="grid g3">
+      <article class="card reveal"><b>01</b><h3 data-i18n="p1">One-click injection</h3></article>
+      <article class="card reveal"><b>02</b><h3 data-i18n="p2">Regular updates</h3></article>
+      <article class="card reveal"><b>03</b><h3 data-i18n="p3">Maximum stability</h3></article>
     </div>
   </section>
 
-  <section class="sec" id="prezzi">
-    <h2>Scegli la durata.</h2>
-    <p class="sub">Dalla prova di un giorno alla licenza Lifetime. Per acquistare apri un ticket sul nostro Discord.</p>
-    <div class="plans">
-      <article class="card plan">
-        <h3>1 Trial Day</h3>
-        <div class="price"><b>Free</b></div>
-        <button class="btn ghost buy" type="button" data-plan="1 Trial Day" data-price="Free">Prova gratis</button>
-      </article>
-      <article class="card plan">
-        <h3>3 Day</h3>
-        <div class="price"><b>5.00<small>€</small></b></div>
-        <button class="btn ghost buy" type="button" data-plan="3 Days" data-price="5.00€">Acquista</button>
-      </article>
-      <article class="card plan">
-        <h3>1 Week</h3>
-        <div class="price"><b>10.00<small>€</small></b></div>
-        <button class="btn ghost buy" type="button" data-plan="1 Week" data-price="10.00€">Acquista</button>
-      </article>
-      <article class="card plan">
-        <h3>1 Month</h3>
-        <div class="price"><del>15.00€</del><b>12.00<small>€</small></b></div>
-        <button class="btn ghost buy" type="button" data-plan="1 Month" data-price="12.00€">Acquista</button>
-      </article>
-      <article class="card plan">
-        <h3>3 Months</h3>
-        <div class="price"><del>25.00€</del><b>20.00<small>€</small></b></div>
-        <button class="btn ghost buy" type="button" data-plan="3 Months" data-price="20.00€">Acquista</button>
-      </article>
-      <article class="card plan top">
-        <h3>Lifetime</h3>
-        <div class="price"><del>35.00€</del><b>25.00<small>€</small></b></div>
-        <button class="btn buy" type="button" data-plan="Lifetime" data-price="25.00€">Acquista</button>
-      </article>
+  <section class="sec" id="how">
+    <h2 class="reveal" data-i18n="how_h">How it works</h2>
+    <ol class="grid g3">
+      <li class="card reveal"><b>01</b><h3 data-i18n="s1t">Get your key</h3><p data-i18n="s1d">Open a ticket on Discord and choose Purchase.</p></li>
+      <li class="card reveal"><b>02</b><h3 data-i18n="s2t">Activate in the loader</h3><p data-i18n="s2d">Log in with Discord and enter your license.</p></li>
+      <li class="card reveal"><b>03</b><h3 data-i18n="s3t">Press F1 in game</h3><p data-i18n="s3d">The menu opens with F1.</p></li>
+    </ol>
+  </section>
+
+  <section class="sec" id="ingame">
+    <figure class="shot reveal"><img src="assets/foto.png" alt="Spectre in game" loading="lazy" onerror="document.getElementById('ingame').remove()"></figure>
+  </section>
+
+  <section class="sec" id="pricing">
+    <h2 class="reveal" data-i18n="price_h">Pricing</h2>
+    <p class="lead reveal" data-i18n="price_p">Pick your duration. Purchases go through a ticket on Discord.</p>
+    <div class="grid g3" id="plans"></div>
+    <div class="pay reveal">
+      <h3 data-i18n="pay_h">Payments</h3>
+      <ul>
+        <li><b>PayPal</b> <span data-i18n="pay1">Confirmed payment method.</span></li>
+        <li><b>Litecoin</b> <span data-i18n="pay2">Ask staff to confirm availability in your ticket.</span></li>
+      </ul>
+      <p class="mut" data-i18n="pay3">Staff sends the payment details inside your ticket. Never share passwords or card details.</p>
     </div>
   </section>
 
-  <section class="sec final" id="inizia">
-    <img src="logo.png" alt="" width="110" height="110">
-    <h2>Apri il menu dei cheat con F1.</h2>
-    <p class="sub">Acquista Spectre e attiva la tua licenza.</p>
-    <div class="cta">
-      <a class="btn" href="#prezzi">Scegli il piano</a>
-      <a class="btn ghost" href="https://discord.gg/e8QQgYRaUJ" target="_blank" rel="noopener">Entra nel Discord</a>
+  <section class="sec" id="support">
+    <h2 class="reveal" data-i18n="sup_h">Tickets</h2>
+    <p class="lead reveal" data-i18n="sup_p">One ticket per subject. Pick the category that fits.</p>
+    <div class="pills reveal">
+      <span data-i18n="c1">Purchase</span><span data-i18n="c2">General Question</span><span data-i18n="c3">Support</span><span data-i18n="c4">Report</span>
     </div>
+  </section>
+
+  <section class="sec" id="media">
+    <div class="two">
+      <div class="reveal">
+        <h2 data-i18n="media_h">Media program</h2>
+        <p class="lead" data-i18n="media_q">Want to become an Official Spectre Media Partner? We're looking for content creators who want to help the project grow.</p>
+        <a class="btn alt" data-discord data-i18n="media_cta">Apply via ticket</a>
+      </div>
+      <ul class="list reveal">
+        <li data-i18n="b1">Exclusive discounts on license keys.</li>
+        <li data-i18n="b2">Free license extensions based on the purchases you generate.</li>
+        <li data-i18n="b3">Official Media role on the Discord server.</li>
+        <li class="mut" data-i18n="b4">Conditions are agreed directly with the Owners.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec" id="rules">
+    <h2 class="reveal" data-i18n="rules_h">Community rules</h2>
+    <dl class="reveal">
+      <dt data-i18n="r1t">01 · Respect</dt><dd data-i18n="r1d">Respect all members. Insults, discrimination, harassment, threats and bullying are prohibited.</dd>
+      <dt data-i18n="r2t">02 · Spam &amp; Advertising</dt><dd data-i18n="r2d">Spamming, flooding, unnecessary mentions and unauthorized advertising are prohibited.</dd>
+      <dt data-i18n="r3t">03 · Content &amp; Safety</dt><dd data-i18n="r3d">NSFW, illegal or offensive content, suspicious files and sharing personal information are prohibited.</dd>
+      <dt data-i18n="r4t">04 · Server Usage</dt><dd data-i18n="r4d">Use channels and bots appropriately. Keep usernames and avatars appropriate. Impersonating members or staff is prohibited.</dd>
+      <dt data-i18n="r5t">05 · Moderation</dt><dd data-i18n="r5d">Respect staff decisions. Complaints or reports must be submitted privately through a ticket.</dd>
+    </dl>
+    <p class="mut reveal" data-i18n="r_end">By joining the server you agree to these rules and Discord's Terms of Service. Violations may result in warnings, timeouts or permanent bans.</p>
   </section>
 </main>
 
-<footer class="footer">
-  <span>© 2026 Spectre Menu</span>
-  <a href="https://discord.gg/e8QQgYRaUJ" target="_blank" rel="noopener">Discord</a>
-  <span>Spectre</span>
+<footer>
+  <span>© <span id="yr"></span> Spectre Management Team</span>
+  <a data-discord data-i18n="join">Join the Discord</a>
 </footer>
-<dialog class="modal" id="ticket" aria-labelledby="t-title">
-  <form method="dialog"><button class="x" aria-label="Chiudi">✕</button></form>
-  <img src="logo.png" alt="" width="72" height="72">
-  <h3 id="t-title">Apri un ticket per continuare</h3>
-  <p>Hai scelto <strong id="t-plan"></strong> (<span id="t-price"></span>). Per completare l'ordine apri un ticket sul nostro Discord e indica questo piano.</p>
-  <ol><li>Entra nel Discord</li><li>Apri un ticket</li><li>Scrivi il piano che vuoi</li></ol>
-  <a class="btn" href="https://discord.gg/e8QQgYRaUJ" target="_blank" rel="noopener">Apri il Discord</a>
-</dialog>
+<script src="app.js"></script>
 </body>
 </html>
