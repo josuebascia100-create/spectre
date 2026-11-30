@@ -1,146 +1,130 @@
-(() => {
-  const root = document.documentElement;
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+'use strict';
 
-  // Starfield
-  const cv = document.getElementById('stars');
-  const cx = cv.getContext('2d');
-  const dpr = Math.min(devicePixelRatio || 1, 2);
-  let W = 0, H = 0, stars = [];
-  const initStars = () => {
-    W = cv.width = innerWidth * dpr;
-    H = cv.height = innerHeight * dpr;
-    stars = Array.from({ length: Math.round((innerWidth * innerHeight) / 14000) }, () => ({
-      x: Math.random() * W,
-      y: Math.random() * H,
-      r: (Math.random() * 1.2 + 0.3) * dpr,
-      v: Math.random() * 0.15 + 0.03,
-      t: Math.random() * 6.28
-    }));
-  };
-  const frame = (t) => {
-    cx.clearRect(0, 0, W, H);
-    cx.fillStyle = '#fff';
-    for (const s of stars) {
-      if (!reduce) { s.y -= s.v * dpr; if (s.y < -4) s.y = H + 4; }
-      cx.globalAlpha = 0.25 + 0.55 * Math.abs(Math.sin(t / 1400 + s.t));
-      cx.beginPath();
-      cx.arc(s.x, s.y, s.r, 0, 6.283);
-      cx.fill();
-    }
-    if (!reduce) requestAnimationFrame(frame);
-  };
-  initStars();
-  addEventListener('resize', () => { initStars(); if (reduce) frame(0); });
-  frame(0);
+const SPECTRE = {
+  discordUrl: 'https://discord.gg/e8QQgYRaUJ',
+  plans: [
+    { en: '1 Day', it: '1 giorno', price: 0 },
+    { en: '3 Days', it: '3 giorni', price: 5 },
+    { en: '1 Week', it: '1 settimana', price: 10 },
+    { en: '1 Month', it: '1 mese', price: 12, was: 15 },
+    { en: '3 Months', it: '3 mesi', price: 20, was: 25 },
+    { en: 'Lifetime', it: 'A vita', price: 25, was: 35 },
+  ],
+};
 
-  // Scroll: progress bar + screenshot tilt/sweep
-  const stage = document.querySelector('.stage');
-  const shot = document.querySelector('.shot');
-  const game = document.querySelector('.game');
-  let ticking = false;
-  const onScroll = () => {
-    if (ticking) return;
-    ticking = true;
-    requestAnimationFrame(() => {
-      const max = root.scrollHeight - innerHeight;
-      root.style.setProperty('--p', max > 0 ? (scrollY / max).toFixed(4) : 0);
-      if (!reduce) {
-        const r = stage.getBoundingClientRect();
-        const t = clamp(1 - (r.top - innerHeight * 0.15) / (innerHeight * 0.75), 0, 1);
-        shot.style.setProperty('--rx', (18 * (1 - t)).toFixed(2) + 'deg');
-        shot.style.setProperty('--sc', (0.88 + 0.12 * t).toFixed(3));
-        shot.style.setProperty('--sw', (-100 + 200 * t).toFixed(1) + '%');
-        const g = game.getBoundingClientRect();
-        const u = clamp(1 - (g.top - innerHeight * 0.1) / (innerHeight * 0.8), 0, 1);
-        game.style.setProperty('--c', (14 * (1 - u)).toFixed(2));
-        game.style.setProperty('--z', (1.18 - 0.18 * u).toFixed(3));
-      }
-      ticking = false;
-    });
-  };
-  addEventListener('scroll', onScroll, { passive: true });
-  addEventListener('resize', onScroll);
-  onScroll();
+const IT = {
+  nav_how: 'Come funziona', nav_price: 'Prezzi', nav_media: 'Media', nav_rules: 'Regole',
+  ticket: 'Apri un ticket', join: 'Entra nel Discord', get: 'Prendi una key',
+  sub: 'Iniezione con un clic, aggiornamenti regolari e massima stabilità.',
+  trial: '1 giorno di prova: gratis',
+  p1: 'Iniezione con un clic', p2: 'Aggiornamenti regolari', p3: 'Massima stabilità',
+  how_h: 'Come funziona',
+  s1t: 'Ottieni la key', s1d: 'Apri un ticket su Discord e scegli Acquisto.',
+  s2t: 'Attiva nel loader', s2d: 'Accedi con Discord e inserisci la tua licenza.',
+  s3t: 'Premi F1 in gioco', s3d: 'Il menu si apre con F1.',
+  price_h: 'Prezzi', price_p: 'Scegli la durata. Gli acquisti passano da un ticket su Discord.',
+  pay_h: 'Pagamenti', pay1: 'Metodo di pagamento confermato.',
+  pay2: 'Chiedi allo staff di confermare la disponibilità nel ticket.',
+  pay3: 'Lo staff invia i dati di pagamento dentro il ticket. Non condividere mai password o dati della carta.',
+  sup_h: 'Ticket', sup_p: 'Un ticket per argomento. Scegli la categoria giusta.',
+  c1: 'Acquisto', c2: 'Domanda generale', c3: 'Supporto', c4: 'Segnalazione',
+  media_h: 'Programma Media',
+  media_q: 'Vuoi diventare un Media ufficiale di Spectre? Cerchiamo content creator che vogliano far crescere il progetto con noi.',
+  media_cta: 'Candidati con un ticket',
+  b1: 'Sconti riservati sull’acquisto delle key.',
+  b2: 'Estensioni gratuite della licenza in base agli acquisti generati.',
+  b3: 'Ruolo Media ufficiale nel server Discord.',
+  b4: 'Le condizioni si concordano direttamente con gli Owner.',
+  rules_h: 'Regole della community',
+  r1t: '01 · Rispetto', r1d: 'Rispetta tutti i membri. Sono vietati insulti, discriminazioni, molestie, minacce e bullismo.',
+  r2t: '02 · Spam e Pubblicità', r2d: 'Vietati spam, flood, menzioni inutili e pubblicità non autorizzate dallo staff.',
+  r3t: '03 · Contenuti e Sicurezza', r3d: 'Vietati contenuti NSFW, illegali, offensivi, file sospetti e condivisione di informazioni personali.',
+  r4t: '04 · Utilizzo del Server', r4d: 'Usa correttamente canali e bot. Mantieni nickname e avatar appropriati. È vietato impersonare utenti o staff.',
+  r5t: '05 · Moderazione', r5d: 'Rispetta le decisioni dello staff. Reclami e segnalazioni vanno fatti privatamente tramite ticket.',
+  r_end: 'Entrando nel server accetti queste regole e i Termini di Servizio di Discord. Le violazioni possono comportare avvertimenti, timeout o ban permanenti.',
+  free: 'Gratis', plan_cta: 'Apri un ticket', trial_cta: 'Provalo gratis',
+};
 
-  // Hero spotlight + logo parallax
-  const hero = document.querySelector('.hero');
-  hero.addEventListener('pointermove', (e) => {
-    const b = hero.getBoundingClientRect();
-    const x = e.clientX - b.left, y = e.clientY - b.top;
-    hero.style.setProperty('--mx', x + 'px');
-    hero.style.setProperty('--my', y + 'px');
-    if (!reduce) {
-      hero.style.setProperty('--px', (x / b.width - 0.5).toFixed(3));
-      hero.style.setProperty('--py', (y / b.height - 0.5).toFixed(3));
-    }
-  });
+const $ = (selector, root = document) => root.querySelector(selector);
+const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
+const T = (key, en) => (lang === 'it' ? IT[key] : en);
 
-  // Card spotlight
-  document.querySelectorAll('.card').forEach((c) => {
-    c.addEventListener('pointermove', (e) => {
-      const b = c.getBoundingClientRect();
-      c.style.setProperty('--mx', e.clientX - b.left + 'px');
-      c.style.setProperty('--my', e.clientY - b.top + 'px');
-    });
-  });
+let lang = (navigator.language || '').toLowerCase().startsWith('it') ? 'it' : 'en';
+try { lang = localStorage.getItem('spectre-lang') || lang; } catch { /* storage unavailable */ }
 
-  // Magnetic buttons (mouse only)
-  if (!reduce && matchMedia('(hover: hover)').matches) {
-    document.querySelectorAll('.magnetic').forEach((b) => {
-      b.addEventListener('pointermove', (e) => {
-        const r = b.getBoundingClientRect();
-        const x = (e.clientX - r.left - r.width / 2) * 0.25;
-        const y = (e.clientY - r.top - r.height / 2) * 0.35;
-        b.style.transform = `translate(${x}px, ${y}px)`;
-      });
-      b.addEventListener('pointerleave', () => { b.style.transform = ''; });
-    });
+function bindDiscord() {
+  for (const a of $$('[data-discord]')) {
+    if (!SPECTRE.discordUrl) { a.hidden = true; continue; }
+    a.href = SPECTRE.discordUrl;
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
   }
+}
 
-  // Image fallback: if a file is missing next to index.html, try assets/
-  document.querySelectorAll('img').forEach((i) => {
-    const fb = () => { if (!i.dataset.fb) { i.dataset.fb = 1; i.src = 'assets/' + i.getAttribute('src'); } };
-    i.addEventListener('error', fb);
-    if (i.complete && !i.naturalWidth) fb();
+function renderPlans() {
+  const cards = SPECTRE.plans.map((plan, i) => {
+    const off = plan.was ? Math.round((1 - plan.price / plan.was) * 100) : 0;
+    const amount = plan.price ? `${plan.price.toFixed(2)}€` : T('free', 'Free');
+    const was = plan.was ? `<s>${plan.was.toFixed(2)}€</s>` : '';
+    const cta = plan.price ? T('plan_cta', 'Open a ticket') : T('trial_cta', 'Try it free');
+    const card = document.createElement('article');
+    card.className = 'card price';
+    card.style.setProperty('--i', i);
+    card.innerHTML = `<h3>${plan[lang]}</h3><div class="amt">${amount}${was}</div>${off ? `<span class="off">−${off}%</span>` : ''}<a class="btn alt" data-discord>${cta}</a>`;
+    return card;
   });
+  $('#plans').replaceChildren(...cards);
+  bindDiscord();
+}
 
-  // Price count-up
-  const count = (el) => {
-    const n = +el.dataset.n, t0 = performance.now();
-    const step = (t) => {
-      const p = Math.min((t - t0) / 1200, 1);
-      el.textContent = Math.round(n * (1 - Math.pow(1 - p, 4)));
-      if (p < 1) requestAnimationFrame(step);
-    };
-    requestAnimationFrame(step);
-  };
+function applyLang() {
+  document.documentElement.lang = lang;
+  for (const el of $$('[data-i18n]')) {
+    el.dataset.en ??= el.textContent;
+    el.textContent = lang === 'it' ? (IT[el.dataset.i18n] ?? el.dataset.en) : el.dataset.en;
+  }
+  $('#lang').textContent = lang === 'it' ? 'EN' : 'IT';
+  renderPlans();
+}
 
-  // Ticket modal
-  const dlg = document.getElementById('ticket');
-  document.querySelectorAll('.buy').forEach((b) => b.addEventListener('click', () => {
-    document.getElementById('t-plan').textContent = b.dataset.plan;
-    document.getElementById('t-price').textContent = b.dataset.price;
-    dlg.showModal();
-  }));
-  dlg.addEventListener('click', (e) => {
-    const r = dlg.getBoundingClientRect();
-    if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dlg.close();
+$('#lang').addEventListener('click', () => {
+  lang = lang === 'it' ? 'en' : 'it';
+  try { localStorage.setItem('spectre-lang', lang); } catch { /* storage unavailable */ }
+  applyLang();
+});
+
+const marquee = $('.marq div');
+marquee.append(...[...marquee.children].map(node => node.cloneNode(true)));
+
+const reveal = new IntersectionObserver(entries => {
+  for (const entry of entries) {
+    if (!entry.isIntersecting) continue;
+    entry.target.classList.add('in');
+    reveal.unobserve(entry.target);
+  }
+}, { threshold: 0.15 });
+$$('.reveal').forEach(el => reveal.observe(el));
+
+const nav = $('.nav');
+const onScroll = () => nav.classList.toggle('solid', window.scrollY > 24);
+window.addEventListener('scroll', onScroll, { passive: true });
+onScroll();
+
+let frame = 0;
+window.addEventListener('pointermove', event => {
+  const card = event.target.closest?.('.card');
+  if (card) {
+    const box = card.getBoundingClientRect();
+    card.style.setProperty('--mx', `${event.clientX - box.left}px`);
+    card.style.setProperty('--my', `${event.clientY - box.top}px`);
+  }
+  if (frame) return;
+  frame = requestAnimationFrame(() => {
+    frame = 0;
+    document.documentElement.style.setProperty('--x', `${event.clientX}px`);
+    document.documentElement.style.setProperty('--y', `${event.clientY}px`);
   });
+}, { passive: true });
 
-  // Staggered card reveal
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach((en) => {
-      if (en.isIntersecting) {
-        en.target.classList.add('in');
-        if (!reduce) en.target.querySelectorAll('[data-n]').forEach(count);
-        io.unobserve(en.target);
-      }
-    });
-  }, { threshold: 0.2 });
-  document.querySelectorAll('.card').forEach((c, i) => {
-    c.style.setProperty('--d', [...c.parentElement.children].indexOf(c) * 0.1 + 's');
-    io.observe(c);
-  });
-})();
+$('#yr').textContent = new Date().getFullYear();
+applyLang();
