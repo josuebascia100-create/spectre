@@ -11,14 +11,13 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='black'/%3E%3Ctext x='16' y='23' font-size='20' font-weight='700' text-anchor='middle' fill='white' font-family='Arial'%3ES%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <script>document.documentElement.className='js'</script>
 <script src="script.js" defer></script>
 </head>
 <body>
 <div class="progress" aria-hidden="true"></div>
-<canvas id="stars" aria-hidden="true"></canvas>
 
 <header class="nav">
   <a class="brand" href="#top"><img src="logo.png" alt=""><span>Spectre Menu</span></a>
@@ -27,11 +26,12 @@
     <a href="#funzioni">Funzioni</a>
     <a href="#prezzi">Prezzi</a>
   </nav>
-  <a class="btn btn-sm magnetic" href="#prezzi">Ottieni Spectre</a>
+  <a class="btn btn-sm" href="#prezzi">Ottieni Spectre</a>
 </header>
 
 <main id="top">
   <section class="hero">
+    <div class="hero-content">
     <div class="logo-wrap"><img class="hero-logo" src="logo.png" alt="Logo Spectre"></div>
     <h1 class="title" aria-label="Spectre">
       <span style="--i:0">S</span><span style="--i:1">p</span><span style="--i:2">e</span><span style="--i:3">c</span><span style="--i:4">t</span><span style="--i:5">r</span><span style="--i:6">e</span>
@@ -39,9 +39,11 @@
     <p class="edition">Cheat Black Edition</p>
     <p class="lead">Launcher e menu in gioco in un'unica interfaccia nera. Apri la libreria, controlla la licenza e injecta, poi premi F1 per aprire il menu.</p>
     <div class="cta">
-      <a class="btn magnetic" href="#prezzi">Ottieni Spectre</a>
-      <a class="btn ghost magnetic" href="#anteprima">Guarda l'app</a>
+      <a class="btn" href="#prezzi">Ottieni Spectre</a>
+      <a class="btn ghost" href="#anteprima">Guarda l'app</a>
     </div>
+    </div>
+    <div class="hero-media" aria-hidden="true"><img src="foto.png" alt="" fetchpriority="high"></div>
   </section>
 
   <section class="sec" id="anteprima">
@@ -106,34 +108,34 @@
     <p class="sub">Dalla prova di un giorno alla licenza Lifetime. Per acquistare apri un ticket sul nostro Discord.</p>
     <div class="plans">
       <article class="card plan">
-        <h3>1 Day</h3>
-        <div class="price"><b>Gratis</b></div>
-        <button class="btn ghost buy" type="button" data-plan="1 Day" data-price="Gratis">Prova gratis</button>
+        <h3>1 Trial Day</h3>
+        <div class="price"><b>Free</b></div>
+        <button class="btn ghost buy" type="button" data-plan="1 Trial Day" data-price="Free">Prova gratis</button>
       </article>
       <article class="card plan">
-        <h3>3 Days</h3>
-        <div class="price"><b data-n="5">5</b><small>€</small></div>
-        <button class="btn ghost buy" type="button" data-plan="3 Days" data-price="5,00€">Acquista</button>
+        <h3>3 Day</h3>
+        <div class="price"><b>5.00<small>€</small></b></div>
+        <button class="btn ghost buy" type="button" data-plan="3 Days" data-price="5.00€">Acquista</button>
       </article>
       <article class="card plan">
         <h3>1 Week</h3>
-        <div class="price"><b data-n="10">10</b><small>€</small></div>
-        <button class="btn ghost buy" type="button" data-plan="1 Week" data-price="10,00€">Acquista</button>
+        <div class="price"><b>10.00<small>€</small></b></div>
+        <button class="btn ghost buy" type="button" data-plan="1 Week" data-price="10.00€">Acquista</button>
       </article>
       <article class="card plan">
         <h3>1 Month</h3>
-        <div class="price"><b data-n="12.00€">12.00€</b><small>€</small></div>
+        <div class="price"><del>15.00€</del><b>12.00<small>€</small></b></div>
         <button class="btn ghost buy" type="button" data-plan="1 Month" data-price="12.00€">Acquista</button>
       </article>
       <article class="card plan">
         <h3>3 Months</h3>
-        <div class="price"><b data-n="20.00€">20.00€</b><small>€</small></div>
+        <div class="price"><del>25.00€</del><b>20.00<small>€</small></b></div>
         <button class="btn ghost buy" type="button" data-plan="3 Months" data-price="20.00€">Acquista</button>
       </article>
       <article class="card plan top">
         <h3>Lifetime</h3>
-        <div class="price"><b data-n="25.00€">25.00€</b><small>€</small></div>
-        <button class="btn buy" type="button" data-plan="Lifetime" data-price="25.00€€">Acquista</button>
+        <div class="price"><del>35.00€</del><b>25.00<small>€</small></b></div>
+        <button class="btn buy" type="button" data-plan="Lifetime" data-price="25.00€">Acquista</button>
       </article>
     </div>
   </section>
@@ -143,8 +145,8 @@
     <h2>Apri il menu dei cheat con F1.</h2>
     <p class="sub">Acquista Spectre e attiva la tua licenza.</p>
     <div class="cta">
-      <a class="btn magnetic" href="#prezzi">Scegli il piano</a>
-      <a class="btn ghost magnetic" href="https://discord.gg/e8QQgYRaUJ" target="_blank" rel="noopener">Entra nel Discord</a>
+      <a class="btn" href="#prezzi">Scegli il piano</a>
+      <a class="btn ghost" href="https://discord.gg/e8QQgYRaUJ" target="_blank" rel="noopener">Entra nel Discord</a>
     </div>
   </section>
 </main>
